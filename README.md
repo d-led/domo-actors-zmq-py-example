@@ -42,6 +42,8 @@ sequenceDiagram
     participant Subscriber
     
     Logger->>Logger: Bind PULL socket (port 5560)
+    Publisher->>Logger: Connect PUSH socket (LOGGER_ENDPOINT)
+    Subscriber->>Logger: Connect PUSH socket (LOGGER_ENDPOINT)
     Publisher->>Publisher: Bind PUB socket (port 5555)
     Publisher->>Publisher: Bind PULL trigger socket (port 5556)
     Publisher->>Publisher: Wait for START trigger
@@ -59,7 +61,8 @@ sequenceDiagram
 flowchart LR
     P[Publisher Actor] -->|ZMQ PUB<br/>data messages| S[Subscriber Actor]
     S -->|Receive & count| S
-    S -->|warmup_complete JSON<br/>via trigger socket<br/>warmup_rate| P
+    S -->|warmup_complete JSON (optional)<br/>via trigger socket<br/>warmup_rate| P
+    S -->|actor_complete JSON<br/>via trigger socket| P
     P -->|Stats JSON<br/>phase: actor| L[Logger]
     S -->|Stats JSON<br/>phase: actor| L
     P -->|Actor phase complete| P2[Publisher Baseline]
