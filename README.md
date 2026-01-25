@@ -59,12 +59,12 @@ sequenceDiagram
 
 ```mermaid
 flowchart LR
-    P[Publisher Actor] -->|ZMQ PUB<br/>data messages| S[Subscriber Actor]
-    S -->|Receive & count| S
-    S -->|warmup_complete JSON (optional)<br/>via trigger socket<br/>warmup_rate| P
-    S -->|actor_complete JSON<br/>via trigger socket| P
-    P -->|Stats JSON<br/>phase: actor| L[Logger]
-    S -->|Stats JSON<br/>phase: actor| L
+    P[Publisher Actor] -->|ZMQ PUB data messages| S[Subscriber Actor]
+    S -->|Receive and count| S
+    S -->|warmup_complete (optional), includes warmup_rate| P
+    S -->|actor_complete| P
+    P -->|Stats, phase=actor| L[Logger]
+    S -->|Stats, phase=actor| L
     P -->|Actor phase complete| P2[Publisher Baseline]
     S -->|Actor phase complete| S2[Subscriber Baseline]
     
