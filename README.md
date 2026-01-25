@@ -61,10 +61,10 @@ sequenceDiagram
 flowchart LR
     P[Publisher Actor] -->|ZMQ PUB data messages| S[Subscriber Actor]
     S -->|Receive and count| S
-    S -->|warmup_complete (optional), includes warmup_rate| P
-    S -->|actor_complete| P
-    P -->|Stats, phase=actor| L[Logger]
-    S -->|Stats, phase=actor| L
+    S -->|warmup complete optional warmup rate| P
+    S -->|actor complete| P
+    P -->|stats actor| L[Logger]
+    S -->|stats actor| L
     P -->|Actor phase complete| P2[Publisher Baseline]
     S -->|Actor phase complete| S2[Subscriber Baseline]
     
