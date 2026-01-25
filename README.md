@@ -281,3 +281,9 @@ latest results (Macbook Air M3):
 Run all checks with [scripts/test.sh](./scripts/test.sh): formatting, linting, type checking, complexity analysis, and tests.
 
 See [pyproject.toml](./pyproject.toml) for tool config.
+
+## License
+
+Licensed under **Creative Commons Attribution 4.0 International (CC BY 4.0)**. See [`LICENSE`](./LICENSE).
+
+**Attribution**: Dmitry Ledentsov — `domo-actors-zmq-py-example` (2026). Include a link to the license and note changes.
